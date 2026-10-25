@@ -13,7 +13,7 @@ Two generators are provided:
 | `EntityClassGenerator`     | An `#[Entity]` class implementing `HasId` with either a `Uuid` or `int` id, using the `Timestamps` trait |
 | `CollectionClassGenerator` | A typed `RecordCollection` subclass annotated with `#[EntityCollection]`                                 |
 
-Store names are derived from the entity's short class name by pluralising it and converting to snake_case (via `SnakeCaseNames`).
+Store names are derived from the entity's short class name by pluralising it and converting to snake_case (via `SnakeCaseNames`). Set `entity-generator.explicit-store-names` to `false` to leave the store name out of the generated attribute.
 
 `FileNameFinder` resolves the target file path by reading the PSR-4 prefix map from `vendor/autoload.php` at runtime, so it works for any namespace registered in `composer.json`. Class names may use forward slashes instead of backslashes, and a leading dot is expanded to the configured `root-namespace`.
 
@@ -21,9 +21,12 @@ Store names are derived from the entity's short class name by pluralising it and
 
 ## Configuration options
 
-| Option                            | Default | Description                                                            |
-|-----------------------------------|---------|------------------------------------------------------------------------|
-| `entity-generator.root-namespace` | none    | Namespace prefix substituted for a leading dot in class name arguments |
+| Option                                  | Default | Description                                                                                 |
+|-----------------------------------------|---------|---------------------------------------------------------------------------------------------|
+| `entity-generator.root-namespace`       | none    | Namespace prefix substituted for a leading dot in class name arguments                      |
+| `entity-generator.use-auto-ids`         | `false` | Generate auto-incrementing int ids instead of uuids by default                              |
+| `entity-generator.use-soft-deletes`     | `true`  | Generate entities with soft deletes by default                                              |
+| `entity-generator.explicit-store-names` | `true`  | Add the store name to `#[Entity]`; when `false`, `#[Entity]` is generated without arguments |
 
 ## Usage
 

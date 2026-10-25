@@ -21,7 +21,7 @@ use Medas\Core\Interfaces\{Uuid, HasId};
 use Medas\EntityManager\Attributes\{Entity, Id};
 use Medas\EntityManager\Traits\Timestamps;
 
-#[Entity(store: '{{storeName}}')]
+#[Entity{{entityArguments}}]
 class {{shortClassName}} implements HasId
 {
     use Timestamps;
@@ -49,7 +49,7 @@ use Medas\Core\Interfaces\HasId;
 use Medas\EntityManager\Attributes\{Entity, Id};
 use Medas\EntityManager\Traits\Timestamps;
 
-#[Entity(store: '{{storeName}}')]
+#[Entity{{entityArguments}}]
 class {{shortClassName}} implements HasId
 {
     use Timestamps;
@@ -74,16 +74,24 @@ PHP;
     {
     }
 
-    public function generate(string $className, bool $useUuid = true, bool $useSoftDeletes = false): string
+    public function generate(
+        string $className,
+        bool   $useUuid = true,
+        bool   $useSoftDeletes = false,
+        bool   $explicitStoreName = true,
+    ): string
     {
         $className = $this->classNameNormalizer->normalize($className);
         [$namespace, $shortClassName] = $this->splitClassName($className);
-        $storeName = $this->storeNameConverter->convert($shortClassName);
+
+        $entityArguments = $explicitStoreName
+            ? "(store: '" . $this->storeNameConverter->convert($shortClassName) . "')"
+            : '';
 
         $replacements = [
             '{{namespace}}' => $namespace,
             '{{shortClassName}}' => $shortClassName,
-            '{{storeName}}' => $storeName,
+            '{{entityArguments}}' => $entityArguments,
         ];
 
         $code = str_replace(

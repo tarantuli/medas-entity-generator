@@ -13,6 +13,7 @@ use Medas\Console\Commands\{
 };
 use Medas\Core\Attributes\{ConfigValue, Service};
 use Medas\EntityGenerator\{
+    ConfigOptions\ExplicitStoreNames,
     ConfigOptions\UseAutoIds,
     ConfigOptions\UseSoftDeletes,
     EntityClassGenerator,
@@ -34,6 +35,9 @@ readonly class CreateEntityFile extends BaseConsoleCommand
 
         #[ConfigValue(UseSoftDeletes::class)]
         private bool                    $useSoftDeletesByDefault,
+
+        #[ConfigValue(ExplicitStoreNames::class)]
+        private bool                    $explicitStoreNames,
     )
     {
     }
@@ -88,7 +92,8 @@ readonly class CreateEntityFile extends BaseConsoleCommand
         $code = $this->entityClassGenerator->generate(
             $className,
             !$this->useAutoIdsByDefault && !$input->hasOption('auto-id'),
-            $this->useSoftDeletesByDefault || $input->hasOption('soft-deletes')
+            $this->useSoftDeletesByDefault || $input->hasOption('soft-deletes'),
+            $this->explicitStoreNames,
         );
 
         $fileName = $this->fileNameFinder->find($className);

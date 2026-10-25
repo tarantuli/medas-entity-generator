@@ -46,6 +46,22 @@ PHP;
         self::assertEquals($expected, $content);
     }
 
+    public function testWithoutExplicitStoreName(): void
+    {
+        $content = service(EntityClassGenerator::class)->generate(
+            MockEntity::class,
+            explicitStoreName: false
+        );
+
+        $expected = str_replace(
+            "#[Entity(store: 'mock_entities')]",
+            '#[Entity]',
+            self::MOCK_ENTITY_EXPECTED_CLASS_CONTENT
+        );
+
+        self::assertEquals($expected, $content);
+    }
+
     public function testForwardSlashes(): void
     {
         $content = service(EntityClassGenerator::class)->generate(str_replace('\\', '/', MockEntity::class));
